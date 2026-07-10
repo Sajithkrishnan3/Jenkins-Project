@@ -20,7 +20,8 @@ pipeline {
             steps {
                 echo 'Running Banking Application...'
                 sh '''
-                echo "1
+                echo "3
+                500
                 4" | java Banking
                 '''
             }
