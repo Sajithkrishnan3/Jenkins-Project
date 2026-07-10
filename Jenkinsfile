@@ -9,21 +9,15 @@ pipeline {
             }
         }
 
-        stage('Run') {
-            steps {
-                sh 'java Banking'
-            }
-        }
-
     }
 
     post {
         success {
-            echo 'Build Successful!'
+            echo 'Compilation Successful!'
         }
 
         failure {
-            echo 'Build Failed!'
+            echo 'Compilation Failed!'
         }
     }
 }
