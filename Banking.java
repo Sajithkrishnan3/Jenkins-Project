@@ -2,81 +2,65 @@ import java.util.Scanner;
 
 public class Banking {
 
-    public static void checkBalance(double balance) {
-        System.out.println("Your balance is: ₹" + balance);
-    }
-
-    public static double deposit(double balance, double amount) {
-        balance = balance + amount;
-        return balance;
-    }
-
-    public static double withdraw(double balance, double amount) {
-        balance = balance - amount;
-        return balance;
-    }
-
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        double balance = 1000.0;
+        CustomerDataAccess dao = new CustomerDataAccess();
+
+        int customerId = 1;
+
         int choice = 0;
 
-        while (choice != 4) {
+        while (choice != 5) {
 
-            System.out.println("\n=== BANKING SYSTEM ===");
+            
             System.out.println("1. Check Balance");
             System.out.println("2. Deposit");
             System.out.println("3. Withdraw");
-            System.out.println("4. Exit");
+            System.out.println("4. View Transactions");
+            System.out.println("5. Exit");
 
             System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
 
+            choice = sc.nextInt();
             if (choice == 1) {
 
-                checkBalance(balance);
+    System.out.println("Current Balance : ₹" + dao.getBalance(customerId));
 
-            } else if (choice == 2) {
+}
+if (choice == 2) {
 
-                System.out.print("Enter amount to deposit: ₹");
-                double amount = sc.nextDouble();
+    System.out.print("Enter amount to deposit: ₹");
+    double amount = sc.nextDouble();
+    dao.deposit(customerId, amount);
+    System.out.println("Amount deposited successfully!");
 
-                balance = deposit(balance, amount);
+} else if (choice == 3) {
 
-                System.out.println("Deposit successful.");
-                System.out.println("New balance: ₹" + balance);
+    System.out.print("Enter amount to withdraw: ₹");
+    double amount = sc.nextDouble();
+    dao.withdraw(customerId, amount);
+    System.out.println("Amount withdrawn successfully!");
 
-            } else if (choice == 3) {
+} else if (choice == 4) {
 
-                System.out.print("Enter amount to withdraw: ₹");
-                double amount = sc.nextDouble();
+    dao.viewTransactions(customerId);
 
-                if (amount <= balance) {
+} else if (choice == 5) {
 
-                    balance = withdraw(balance, amount);
+    System.out.println("Thank you for using the Banking System.");
 
-                    System.out.println("Withdrawal successful.");
-                    System.out.println("Remaining balance: ₹" + balance);
+}
+else {
 
-                } else {
+    System.out.println("Invalid choice. Please try again.");
 
-                    System.out.println("Insufficient balance.");
-
-                }
-
-            } else if (choice == 4) {
-
-                System.out.println("Thank you for using our banking system.");
-
-            } else {
-
-                System.out.println("Invalid choice. Please try again.");
-
-            }
+}
         }
 
         sc.close();
+
     }
+
 }
