@@ -11,8 +11,10 @@ pipeline {
 
         stage('Compile') {
             steps {
-                echo 'Compiling Banking.java...'
-                sh 'javac Banking.java'
+                echo 'Compiling Java files...'
+                sh '''
+                javac -cp "lib/mysql-connector-j-9.7.0/mysql-connector-j-9.7.0.jar" *.java
+                '''
             }
         }
 
@@ -21,8 +23,9 @@ pipeline {
                 echo 'Running Banking Application...'
                 sh '''
                 echo "3
-                500
-                4" | java Banking
+500
+4
+5" | java -cp ".:lib/mysql-connector-j-9.7.0/mysql-connector-j-9.7.0.jar" Banking
                 '''
             }
         }
